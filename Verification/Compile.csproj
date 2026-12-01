@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+<PropertyGroup><TargetFramework>net8.0</TargetFramework><EnableDefaultCompileItems>false</EnableDefaultCompileItems><OutputType>Library</OutputType></PropertyGroup>
+<ItemGroup><Compile Include="../Assets/**/*.cs"/><Reference Include="Unity"><HintPath>C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/Managed/UnityEngine.dll</HintPath></Reference><Reference Include="Editor"><HintPath>C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/Managed/UnityEditor.dll</HintPath></Reference><Reference Include="C:/Program Files/Unity/Hub/Editor/6000.6.0f1/Editor/Data/Managed/UnityEngine/*.dll" /></ItemGroup>
+</Project>
+

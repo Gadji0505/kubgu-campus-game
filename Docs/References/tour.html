@@ -1,0 +1,355 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+
+    <meta name="author" content="Кубанский государственный университет. Центр-Интернет">
+    <title>Карта виртуального тура КубГУ</title>
+    <link href="template/css/bootstrap.css" rel="stylesheet">
+    <link href="template/css/font-awesome.min.css" rel="stylesheet">
+    <link href="template/css/main.css" rel="stylesheet">
+    <!--[if lt IE 9]>
+    <script src="js/html5shiv.js"></script>
+    <script src="js/respond.min.js"></script>
+    <![endif]-->
+    <link rel="shortcut icon" href="./template/images/ico/favicon.ico">
+    <meta name="keywords" content="Карта, виртуальный тур, КубГУ" />
+    <meta name="description" content="Карта виртуального тура по Кубанского государственному университету" />
+</head><!--/head-->
+<body data-spy="scroll" data-target="#navbar" data-offset="0">
+    <header id="header" role="banner" style="min-width: 1200px">
+        <div class="container">
+            <div id="navbar" class="navbar navbar-default">
+                <ul class="nav navbar-nav">
+                    <li data-area-id="00" class="home"><a href="map.html"><i class="icon-home"></i></a></li>
+                    <li data-area-id="01"><a href="map.html?area=01">Краснодар</a></li>
+                    <li data-area-id="04"><a href="map.html?area=04">Геленджик</a></li>
+                    <li data-area-id="07"><a href="map.html?area=07">Армавир</a></li>
+                    <li data-area-id="03"><a href="map.html?area=03">Новороссийск</a></li>
+                    <li data-area-id="05"><a href="map.html?area=05">Тихорецк</a></li>
+                    <li data-area-id="06"><a href="map.html?area=06">Славянск-на-Кубани</a></li>
+                </ul>
+            </div>
+        </div>
+    </header><!--/#header-->
+
+    <div id="main-slider" style="height: 750px;" class="carousel content">
+        <div id="mapLoader" style="width: 128px; height: 128px; position: absolute; top: 300; left: 400; display: none;">
+            <img src="./maps/images/loader.gif" title="карта загружается, подождите" />
+        </div>
+        <div id="mapContainer" style="width: 808px; height: 608px; margin: auto; border: white solid 4px;"></div>
+        <div id="modelInfoMessage" style="display: none; position: absolute"></div>
+
+        <div id="modelMark" class="mark" style="position: absolute; display: none">
+            <img src="./mark/blueMark.png" />
+        </div>
+        <div id="modelCurrentMark" class="mark" style="position: absolute; display: none; opacity: 1">
+            <img src="./mark/greenMark.png" />
+        </div>
+
+
+
+        <div id="modelTooltip" class="tooltip">
+            <div class="tooltipClose"><a href="javascript:void(0)"><img src="./maps/imgTooltip/close_tooltip.png" title="закрыть" /></a></div>
+            <div class="tooltipTitle"></div>
+
+            <a class="hrefToPano btn btn-primary btn-sm" href="javascript:void(0)">Перейти к панораме</a>
+        </div>
+        <div id="marks"></div>
+
+        <div id="tooltips"></div>
+    </div>
+    <div class="container">
+        <div class="box first">
+            <div class="row">
+                <div id="debug">
+                    <div id="coords"></div>
+                    <div id="currentMapForDebug"></div>
+                    <div id="error"></div>
+                    <div id="debugMarks"></div>
+                    <div id="debugMarkExistAttr"></div>
+                    <div id="debugCreateTooltip"></div>
+                    <div id="debugMap"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+
+    <section class="primary-pano" data-area-id="01">
+        <div class="container">
+            <div class="box first">
+                <div class="center">
+                    <h2>г. Краснодар</h2>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="010153" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/010153.jpg" /></a>
+                            <h4>Главный корпус КубГУ</h4>
+                            <p>г. Краснодар, ул. Ставропольская, 149</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="010120" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/010120.jpg" /></a>
+                            <h4>Библиотека</h4>
+                            <p>г. Краснодар, ул. Ставропольская, 149</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="010140" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/010140.jpg" /></a>
+                            <h4>Физкультурно-оздоровительный комплекс</h4>
+                            <p>г. Краснодар, ул. Ставропольская, 149</p>
+                        </div>
+                    </div>
+                    <!--<div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="010106" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/010106.jpg" /></a>
+                            <h4>Конференц-зал</h4>
+                            <p>г. Краснодар, ул. Ставропольская, 149</p>
+                        </div>
+                    </div>-->
+
+
+                </div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="box first">
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="130003" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/130003.jpg" /></a>
+                            <h4>Бизнес-инкубатор</h4>
+                            <p>г. Краснодар, ул. Лизы Чайкиной, 2</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="020008" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/020008.jpg" /></a>
+                            <h4>Ботанический сад КубГУ</h4>
+                            <p>г. Краснодар, м-н Пашковский, ул.Мира, 4</p>
+                        </div>
+                    </div>
+
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="010010" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/010010.jpg" /></a>
+                            <h4>Музей КубГУ</h4>
+                            <p>г. Краснодар, ул. Ставропольская, 149</p>
+                        </div>
+                    </div>
+                    <!--<div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="010136" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/010136.jpg" /></a>
+                            <h4>Стадион</h4>
+                            <p>г. Краснодар, ул. Ставропольская, 149</p>
+                        </div>
+                    </div>-->
+
+
+                </div>
+            </div>
+        </div>
+
+    </section>
+
+    <section class="primary-pano" data-area-id="04">
+        <div class="container">
+            <div class="box first">
+                <div class="center">
+                    <h2>г. Геленджик</h2>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="040002" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/040002.jpg" /></a>
+                            <h4>У главного входа</h4>
+                            <p>г. Геленджик, ул. Луначарского, 126</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="040012" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/040012.jpg" /></a>
+                            <h4>Читальный зал</h4>
+                            <p>г. Геленджик, ул. Луначарского, 126</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="040005" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/040005.jpg" /></a>
+                            <h4>Мультимедийный лекционный зал</h4>
+                            <p>г. Геленджик, ул. Луначарского, 126</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <section class="primary-pano" data-area-id="07">
+        <div class="container">
+            <div class="box first">
+                <div class="center">
+                    <h2>г. Армавир</h2>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="070003" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/070003.jpg" /></a>
+                            <h4>Холл первого этажа</h4>
+                            <p>г. Армавир, Комсомольская, 126</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="070009" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/070009.jpg" /></a>
+                            <h4>Кабинет информатики</h4>
+                            <p>г. Армавир, Комсомольская, 126</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="070013" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/070013.jpg" /></a>
+                            <h4>Зал судебных заседаний</h4>
+                            <p>г. Армавир, Комсомольская, 126</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="primary-pano" data-area-id="03">
+        <div class="container">
+            <div class="box first">
+                <div class="center">
+                    <h2>г. Новороссийск</h2>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="030018" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/030018.jpg" /></a>
+                            <h4>Актовый зал</h4>
+                            <p>г. Новороссийск, ул. Коммунистическая, 36</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="030008" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/030008.jpg" /></a>
+                            <h4>Зал судебных заседаний</h4>
+                            <p>г. Новороссийск, ул. Коммунистическая, 36</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="030009" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/030009.jpg" /></a>
+                            <h4>Спортзал</h4>
+                            <p>г. Новороссийск, ул. Коммунистическая, 36</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="primary-pano" data-area-id="05">
+        <div class="container">
+            <div class="box first">
+                <div class="center">
+                    <h2>г. Тихорецк</h2>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="050001" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/050001.jpg" /></a>
+                            <h4>У главного входа</h4>
+                            <p>г. Тихорецк, ул. Октябрьская, 24Б</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="050003" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/050003.jpg" /></a>
+                            <h4>Библиотека</h4>
+                            <p>г. Тихорецк, ул. Октябрьская, 24Б</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="050009" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/050009.jpg" /></a>
+                            <h4>Компьютерный класс</h4>
+                            <p>г. Тихорецк, ул. Октябрьская, 24Б</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <section class="primary-pano" data-area-id="06">
+        <div class="container">
+            <div class="box first">
+                <div class="center">
+                    <h2>г. Славянск-на-Кубани</h2>
+
+                </div>
+                <div class="row">
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="060009" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/060009.jpg" /></a>
+                            <h4>Компьютерный класс</h4>
+                            <p>г. Славянск-на-Кубани, ул. Кубанская, 200</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="060008" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/060008.jpg" /></a>
+                            <h4>Музей</h4>
+                            <p>г. Славянск-на-Кубани, ул. Кубанская, 200</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 col-sm-6">
+                        <div class="center">
+                            <a href="javascript:void(0)" data-pano-id="060010" class="hrefPrimaryPano"><img class="img-responsive img-thumbnail img-circle" src="template/images/primaryPano/060010.jpg" /></a>
+                            <h4>Спортзал</h4>
+                            <p>г. Славянск-на-Кубани, ул. Кубанская, 200</p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+    <footer id="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-sm-14">
+                    © 2009-2015 ФГБОУ ВПО "Кубанский государственный университет", 350040, г.Краснодар, ул.Ставропольская 149, тел (861)2199-501, сайт <a href="http://www.kubsu.ru" title="Сайт КубГУ" target="_blank">www.kubsu.ru</a>, e-mail <a href="mailto:rector@kubsu.ru">rector@kubsu.ru</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script type="text/javascript" src="./js/jquery-1.10.2.min.js"></script>
+    <script type="text/javascript" src="./js/jquery.MataData.js"></script>
+    <script type="text/javascript" src="./js/URI.js"></script>
+    <script src="./js/jquery.waitforimages.min.js"></script>
+
+    <script type="text/javascript" src="./mapEngine/db.js"></script>
+    <script type="text/javascript" src="./mapEngine/db_area.js"></script>
+    <script type="text/javascript" src="./mapEngine/core.js"></script>
+    <script type="text/javascript" src="./mapEngine/debug.js"></script>
+
+</body>
+</html>
